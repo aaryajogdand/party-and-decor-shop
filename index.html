@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rainbow Party Shop &amp; Balloon Decor | Seawoods, Navi Mumbai</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #FFF7FB 0%, #F0F9FF 50%, #FFFBEB 100%);
+      overflow-x: hidden;
+    }
+
+    /* Rainbow Gradient Text */
+    .rainbow-text {
+      background: linear-gradient(90deg, #FF3B81, #FF8A00, #FACC15, #10B981, #3B82F6, #8B5CF6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shine 4s linear infinite;
+    }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    /* Floating Balloons from Bottom to Top */
+    #balloon-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      width: 58px;
+      height: 70px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      opacity: 0.92;
+      box-shadow: inset -8px -10px 18px rgba(0,0,0,0.12), inset 8px 10px 18px rgba(255,255,255,0.45);
+      animation: floatUp linear forwards;
+    }
+    .balloon::before {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 9px solid currentColor;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -56px;
+      left: 50%;
+      width: 2px;
+      height: 50px;
+      background: rgba(80, 80, 80, 0.35);
+      transform: translateX(-50%);
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(18px) rotate(6deg);
+      }
+      100% {
+        transform: translateY(-130vh) translateX(-18px) rotate(-6deg);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle Confetti Dots Background */
+    .confetti-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      background-image:
+        radial-gradient(#FF3B81 2px, transparent 2px),
+        radial-gradient(#3B82F6 2px, transparent 2px),
+        radial-gradient(#FACC15 2px, transparent 2px),
+        radial-gradient(#10B981 2px, transparent 2px);
+      background-size: 90px 90px;
+      background-position: 0 0, 45px 45px, 20px 60px, 65px 15px;
+    }
+
+    @keyframes pulseBtn {
+      0% { box-shadow: 0 0 0 0 rgba(255, 59, 129, 0.45); }
+      70% { box-shadow: 0 0 0 14px rgba(255, 59, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 59, 129, 0); }
+    }
+    .pulse-cta { animation: pulseBtn 2.2s infinite; }
+  </style>
+</head>
+<body class="text-slate-800 font-sans antialiased relative">
+
+  <!-- Confetti Background Layer -->
+  <div class="confetti-bg" aria-hidden="true"></div>
+
+  <!-- Balloons Rise Container (Triggers on Page Load) -->
+  <div id="balloon-container" aria-hidden="true"></div>
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 border-b border-pink-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 via-yellow-400 to-blue-500 text-white flex items-center justify-center text-lg shadow-md">🎈</span>
+        <div class="leading-tight">
+          <p class="font-display font-bold text-base sm:text-lg text-slate-900">Rainbow Party Shop</p>
+          <p class="text-[11px] font-semibold text-pink-600 -mt-0.5">&amp; Balloon Decor • Seawoods</p>
+        </div>
+      </a>
+      <button onclick="openModal('Birthday Balloon Decor')" class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-orange-400 text-white text-xs sm:text-sm font-bold shadow-md hover:scale-105 active:scale-95 transition">
+        Book Decor Now
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-20 text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white border border-pink-200 shadow-sm text-xs font-bold text-slate-700 mb-6">
+        <span class="text-yellow-500">⭐ 4.5 (102 Reviews)</span>
+        <span class="text-slate-300">|</span>
+        <span class="text-emerald-600">● Open Daily till 10 PM</span>
+        <span class="text-slate-300">|</span>
+        <span class="text-pink-600">In-Store &amp; Delivery</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl font-bold leading-[1.12] max-w-4xl mx-auto text-slate-900">
+        Turn Every Celebration Into a <span class="rainbow-text">Colorful Magic</span>
+      </h1>
+      <p class="mt-3 text-sm sm:text-base font-semibold text-slate-500">रेनबो पार्टी शॉप &amp; बैलून डेकोर — Near D-Mart, Seawoods</p>
+
+      <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        From stunning <strong>balloon arches &amp; birthday setups</strong> to anniversary surprises, baby showers, and all party supplies—we bring the vibe straight to your home or venue!
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <button onclick="openModal('Custom Balloon Setup')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-bold text-base shadow-lg pulse-cta hover:scale-105 active:scale-95 transition">
+          Get Instant WhatsApp Quote 🎉
+        </button>
+        <a href="#packages" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white border-2 border-pink-200 text-slate-800 font-bold text-base hover:bg-pink-50 transition shadow-sm">
+          Explore Decor Themes
+        </a>
+        <button onclick="launchBalloons(14)" class="w-full sm:w-auto px-6 py-4 rounded-full bg-yellow-300/90 text-slate-900 font-bold text-sm hover:bg-yellow-400 active:scale-95 transition shadow-sm">
+          Pop Balloons Again! 🎈
+        </button>
+      </div>
+
+      <!-- Highlights Row -->
+      <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+        <div class="bg-white/90 rounded-2xl p-4 border border-pink-100 shadow-sm">
+          <p class="text-2xl">🎂</p>
+          <p class="font-bold text-sm mt-1 text-slate-800">Birthday Setups</p>
+        </div>
+        <div class="bg-white/90 rounded-2xl p-4 border border-blue-100 shadow-sm">
+          <p class="text-2xl">💍</p>
+          <p class="font-bold text-sm mt-1 text-slate-800">Anniversary Decor</p>
+        </div>
+        <div class="bg-white/90 rounded-2xl p-4 border border-yellow-200 shadow-sm">
+          <p class="text-2xl">🛍️</p>
+          <p class="font-bold text-sm mt-1 text-slate-800">In-Store Shopping</p>
+        </div>
+        <div class="bg-white/90 rounded-2xl p-4 border border-emerald-100 shadow-sm">
+          <p class="text-2xl">🚚</p>
+          <p class="font-bold text-sm mt-1 text-slate-800">Home Delivery</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / PACKAGES -->
+    <section id="packages" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="text-center mb-10">
+        <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold uppercase tracking-wider">Our Specialties</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Pick Your Celebration Vibe</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-pink-100 shadow-sm hover:-translate-y-1.5 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-pink-100 flex items-center justify-center text-2xl mb-4">🎉</div>
+            <h3 class="font-display font-bold text-xl text-slate-900">Birthday Balloon Decor</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Theme backdrops, foil number balloons, LED fairy lights, and pastel or metallic balloon arches for kids &amp; adults.</p>
+          </div>
+          <button onclick="openModal('Birthday Balloon Decor')" class="mt-6 w-full py-3 rounded-full bg-pink-500 text-white font-bold text-sm hover:bg-pink-600 transition">
+            Enquire on WhatsApp →
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-purple-100 shadow-sm hover:-translate-y-1.5 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl mb-4">💖</div>
+            <h3 class="font-display font-bold text-xl text-slate-900">Anniversary &amp; Romantic</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Room ceiling balloons, heart foils, rose-petal vibes, and cozy surprise setups done cleanly at your home.</p>
+          </div>
+          <button onclick="openModal('Anniversary & Romantic Decor')" class="mt-6 w-full py-3 rounded-full bg-purple-500 text-white font-bold text-sm hover:bg-purple-600 transition">
+            Enquire on WhatsApp →
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-blue-100 shadow-sm hover:-translate-y-1.5 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center text-2xl mb-4">👶</div>
+            <h3 class="font-display font-bold text-xl text-slate-900">Baby Shower &amp; Welcome</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Soft blue, blush pink &amp; gold themes, custom ring setups, and adorable welcome-baby balloon garlands.</p>
+          </div>
+          <button onclick="openModal('Baby Shower / Welcome Decor')" class="mt-6 w-full py-3 rounded-full bg-blue-500 text-white font-bold text-sm hover:bg-blue-600 transition">
+            Enquire on WhatsApp →
+          </button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-amber-100 shadow-sm hover:-translate-y-1.5 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl mb-4">🎊</div>
+            <h3 class="font-display font-bold text-xl text-slate-900">Party Supplies &amp; Props</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Walk in for banners, candles, caps, poppers, foil curtains, tableware, helium &amp; return-gift goodies.</p>
+          </div>
+          <button onclick="openModal('Party Supplies & Store Items')" class="mt-6 w-full py-3 rounded-full bg-amber-500 text-white font-bold text-sm hover:bg-amber-600 transition">
+            Check Stock on WhatsApp →
+          </button>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-emerald-100 shadow-sm hover:-translate-y-1.5 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-2xl mb-4">🏢</div>
+            <h3 class="font-display font-bold text-xl text-slate-900">Shop Opening &amp; Events</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Eye-catching entrance balloon pillars and grand archways for store launches, school events &amp; society parties.</p>
+          </div>
+          <button onclick="openModal('Shop Opening / Event Arch')" class="mt-6 w-full py-3 rounded-full bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition">
+            Enquire on WhatsApp →
+          </button>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-gradient-to-br from-pink-500 via-orange-400 to-yellow-400 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl mb-4">✨</div>
+            <h3 class="font-display font-bold text-xl">Custom Theme?</h3>
+            <p class="text-sm text-white/95 mt-2 leading-relaxed">Share any Pinterest or Instagram reference photo on WhatsApp—we'll match the colors and budget for you!</p>
+          </div>
+          <button onclick="openModal('Custom Reference Photo Quote')" class="mt-6 w-full py-3 rounded-full bg-white text-pink-600 font-bold text-sm hover:bg-pink-50 transition">
+            Send Theme Idea →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORE INFO & GOOGLE MAP -->
+    <section id="location" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="bg-white rounded-[2rem] p-6 sm:p-10 border-2 border-pink-100 shadow-lg grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-600 text-xs font-bold mb-3">📍 Visit Our Store in Seawoods</span>
+          <h2 class="font-display text-3xl font-bold text-slate-900">Rainbow Party Shop &amp; Balloon Decor</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Shah Heritage, Shop No. 01, Plot No. 09,<br />
+            Sector-42/A, near D-Mart, West,<br />
+            Seawoods, Navi Mumbai, Maharashtra 400706
+          </p>
+
+          <div class="mt-5 space-y-2 text-sm text-slate-700">
+            <p><strong>🕒 Timings:</strong> Open Daily • 10:00 AM – 10:00 PM</p>
+            <p><strong>📞 Phone / WhatsApp:</strong> 097735 65131</p>
+            <p><strong>🛍️ Services:</strong> In-store shopping &amp; Delivery available</p>
+            <p><strong>⭐ Google Rating:</strong> 4.5 / 5 (102 Reviews)</p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="https://www.google.com/maps/search/?api=1&query=Rainbow+Party+Shop+%26+Balloon+Decor+Shah+Heritage+Sector+42A+Seawoods+Navi+Mumbai" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-blue-600 text-white text-sm font-bold shadow hover:bg-blue-700 transition">
+              Get Directions
+            </a>
+            <a href="tel:09773565131" class="px-5 py-3 rounded-full bg-slate-100 text-slate-800 text-sm font-bold hover:bg-slate-200 transition">
+              Call 097735 65131
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Google Map -->
+        <div class="w-full h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-pink-100 shadow-inner">
+          <iframe
+            title="Rainbow Party Shop & Balloon Decor Location"
+            src="https://maps.google.com/maps?q=Rainbow%20Party%20Shop%20%26%20Balloon%20Decor,%20Shah%20Heritage,%20Sector%2042/A,%20Seawoods,%20Navi%20Mumbai&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 text-center py-8 px-4 text-xs text-slate-500 border-t border-pink-100 bg-white/60">
+    <p>© 2026 Rainbow Party Shop &amp; Balloon Decor • Near D-Mart, Seawoods, Navi Mumbai</p>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <button onclick="openModal('Balloon Decor Booking')" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-bold text-sm shadow-xl hover:scale-105 active:scale-95 transition">
+    <span class="text-lg">💬</span>
+    <span>WhatsApp Us</span>
+  </button>
+
+  <!-- WHATSAPP BOOKING POP-UP MODAL -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-pink-100 relative">
+      <button onclick="closeModal()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-pink-100 flex items-center justify-center font-bold">✕</button>
+
+      <div class="text-center mb-5">
+        <p class="text-3xl mb-1">🎈🎉</p>
+        <h3 class="font-display text-2xl font-bold text-slate-900">Get a Quick Quote</h3>
+        <p class="text-xs text-slate-500 mt-1">Details fill karo aur seedha WhatsApp pe availability check karo!</p>
+      </div>
+
+      <form onsubmit="sendToWhatsApp(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
+          <input id="custName" type="text" required placeholder="e.g., Rohan" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-pink-500 focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Event / Service</label>
+          <select id="eventType" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-pink-500 focus:outline-none text-sm">
+            <option value="Birthday Balloon Decor">Birthday Balloon Decor</option>
+            <option value="Anniversary & Romantic Decor">Anniversary &amp; Romantic Decor</option>
+            <option value="Baby Shower / Welcome Decor">Baby Shower / Welcome Decor</option>
+            <option value="Party Supplies & Store Items">Party Supplies &amp; Store Items</option>
+            <option value="Shop Opening / Event Arch">Shop Opening / Event Arch</option>
+            <option value="Custom Reference Photo Quote">Custom Reference Photo Quote</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Event Date (Optional)</label>
+          <input id="eventDate" type="date" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-pink-500 focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Area / Location</label>
+          <input id="eventArea" type="text" placeholder="e.g., Seawoods West / Nerul" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-pink-500 focus:outline-none text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-bold text-sm shadow-lg hover:scale-[1.02] active:scale-95 transition">
+          Send on WhatsApp →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT: FLOATING BALLOONS + WHATSAPP MODAL -->
+  <script>
+    const SHOP_WHATSAPP = "919773565131"; // Rainbow Party Shop phone/WhatsApp
+
+    // Floating Balloons Animation
+    const balloonColors = ["#FF3B81", "#FF8A00", "#FACC15", "#10B981", "#3B82F6", "#8B5CF6", "#F472B6", "#38BDF8"];
+    function launchBalloons(count = 16) {
+      const container = document.getElementById("balloon-container");
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        const color = balloonColors[i % balloonColors.length];
+        b.style.background = color;
+        b.style.color = color;
+        b.style.left = Math.random() * 92 + "%";
+        const sizeScale = 0.7 + Math.random() * 0.65;
+        b.style.transform = `scale(${sizeScale})`;
+        const duration = 5.5 + Math.random() * 4;
+        const delay = Math.random() * 2.2;
+        b.style.animationDuration = duration + "s";
+        b.style.animationDelay = delay + "s";
+        container.appendChild(b);
+
+        // Clean up DOM after balloon flies away
+        setTimeout(() => b.remove(), (duration + delay + 0.5) * 1000);
+      }
+    }
+
+    // Trigger balloons immediately when website opens
+    window.addEventListener("load", () => {
+      launchBalloons(18);
+    });
+
+    // Modal Functions
+    function openModal(service = "Birthday Balloon Decor") {
+      document.getElementById("bookingModal").classList.remove("hidden");
+      const select = document.getElementById("eventType");
+      if ([...select.options].some(o => o.value === service)) {
+        select.value = service;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("bookingModal").classList.add("hidden");
+    }
+
+    document.getElementById("bookingModal").addEventListener("click", (e) => {
+      if (e.target.id === "bookingModal") closeModal();
+    });
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const type = document.getElementById("eventType").value;
+      const date = document.getElementById("eventDate").value;
+      const area = document.getElementById("eventArea").value.trim();
+
+      let msg = `Hi Rainbow Party Shop & Balloon Decor! My name is ${name}. I'd like a quote for *${type}*.`;
+      if (date) msg += `\nEvent Date: ${date}`;
+      if (area) msg += `\nLocation: ${area}`;
+      msg += `\nPlease share packages & availability!`;
+
+      window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+      closeModal();
+    }
+  </script>
+</body>
+</html>
